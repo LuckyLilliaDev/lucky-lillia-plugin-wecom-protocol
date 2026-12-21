@@ -12,7 +12,7 @@ export { WecomBot, WecomClient, WecomError, decryptWecomMedia, type WecomInterna
 export type * as Wecom from './types.js'
 
 export const name = 'wecom'
-export const inject = ['bots', 'http', 'webuiServer']
+export const inject = ['bots', 'std:http', 'webuiServer']
 
 declare module '@luckylillia-dev/plugin-sdk' {
   interface PlatformInternals {
@@ -41,7 +41,7 @@ export async function apply(ctx: Context, config: Config) {
     throw new Error('长连接地址格式不对，应以 ws:// 或 wss:// 开头')
   }
 
-  const http = ctx.http.extend({ timeout: HTTP_TIMEOUT })
+  const http = ctx.std.http.extend({ timeout: HTTP_TIMEOUT })
   const sid = `wecom:${botId}`
   const media = config.mediaMaxSize > 0
     ? new MediaStore(http, () => ctx.storage.dir('bot', sid), config.mediaMaxSize, message => logger.warn(message))

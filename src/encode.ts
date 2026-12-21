@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { h } from '@luckylillia-dev/plugin-sdk'
 import type { Http, NeutralResource } from '@luckylillia-dev/plugin-sdk'
 import type { CommandButtons } from './buttons.js'
+import { fetchHttpFile } from './media.js'
 import { parseChannel } from './ids.js'
 import {
   WsCmd,
@@ -439,7 +440,7 @@ export class MessageEncoder {
       }
     }
     if (/^(https?|data):/i.test(src)) {
-      const file = await this.host.http.file(src)
+      const file = await fetchHttpFile(this.host.http, src)
       return {
         data: Buffer.from(file.data),
         filename: explicitName || file.filename || defaultName,

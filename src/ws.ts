@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { Context, HttpFetchInit } from '@luckylillia-dev/plugin-sdk'
+import type { Context } from '@luckylillia-dev/plugin-sdk'
 import { md5Hex, redactSecrets } from './crypto.js'
 import {
   WsCmd,
@@ -71,11 +71,11 @@ export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
  * 零外部运行时依赖。
  */
 export function openWebSocket(ctx: Context, wsUrl: string): WebSocket {
-  const init: HttpFetchInit = {}
+  const init: { dispatcher?: unknown } = {}
   try {
     const httpUrl = new URL(wsUrl)
     httpUrl.protocol = httpUrl.protocol === 'wss:' ? 'https:' : 'http:'
-    ctx.emit('http/fetch-init', httpUrl, init, ctx.http.config)
+    ctx.emit('http/fetch-init' as never, httpUrl, init, {})
   } catch {}
   if (init.dispatcher) {
     const WsCtor = WebSocket as unknown as new (url: string, options?: { dispatcher?: unknown }) => WebSocket

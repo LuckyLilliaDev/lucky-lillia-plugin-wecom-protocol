@@ -78,7 +78,7 @@ describe('MediaStore', () => {
 
   it('downloads, decrypts, saves as file:// URL, deduplicates, enforces size cap, and cleans up old files', async () => {
     const store = new MediaStore(
-      app.ctx.http,
+      app.ctx.std.http,
       () => app.ctx.storage.dir('bot', 'wecom:test'),
       1024,
       msg => warnings.push(msg),
